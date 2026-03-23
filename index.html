@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IMS - Malnad College</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="logo.png" class="logo">
+    <div class="title-container">
+        <div class="marquee">
+            <span>Malnad College of Engineering, Hassan - Inventory Management System</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- LOGIN TYPE -->
+<div class="card" id="loginType">
+<h2>Select Login</h2>
+<button onclick="showLogin('manager')">Manager</button>
+<button onclick="showLogin('management')">Management</button>
+</div>
+
+<!-- LOGIN -->
+<div class="card hidden" id="loginPage">
+<h2 id="loginTitle"></h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+<button onclick="goBack()">Back</button>
+</div>
+
+<!-- MANAGER -->
+<div id="managerPage" class="hidden">
+
+<div class="card">
+<h2>Manager Dashboard</h2>
+<button onclick="showSection('sell')">Sell</button>
+<button onclick="showSection('stock')">Stock</button>
+<button onclick="showSection('price')">Price</button>
+<button onclick="showSection('details')">Details</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card hidden" id="sellSection">
+<h3>Sell</h3>
+<select id="category"></select>
+<input type="number" id="saleQty" placeholder="Quantity">
+<button onclick="sellStock()">Sell</button>
+</div>
+
+<div class="card hidden" id="stockSection">
+<h3>Stock</h3>
+<select id="category2"></select>
+<input type="number" id="addQty" placeholder="Add Quantity">
+<button onclick="addStock()">Add Stock</button>
+</div>
+
+<div class="card hidden" id="priceSection">
+<h3>Price</h3>
+<select id="category3"></select>
+<button onclick="updatePrice()">Update Price</button>
+</div>
+
+<div class="card hidden" id="detailsSection">
+<h3>Stock Details</h3>
+<table id="stockTable"></table>
+
+<h3>Today's Sales</h3>
+<table id="salesTable"></table>
+</div>
+
+</div>
+
+<!-- MANAGEMENT -->
+<div id="managementPage" class="hidden">
+
+<div class="card">
+<h2>Management Dashboard</h2>
+<button onclick="showAdminSection('stock')">Stock</button>
+<button onclick="showAdminSection('price')">Price</button>
+<button onclick="showAdminSection('sales')">Sales</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card hidden" id="adminStock">
+<h3>Stock View</h3>
+<table id="managementTable"></table>
+</div>
+
+<div class="card hidden" id="adminPrice">
+<h3>Price View</h3>
+<table id="priceTable"></table>
+</div>
+
+<div class="card hidden" id="adminSales">
+<h3>Sales View</h3>
+<table id="dailySalesTable"></table>
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
